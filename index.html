@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101629">
+<meta name="description" content="LifeFlow — plan your day, build habits, and focus. Free, private, and works offline.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>LifeFlow 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d32;--panel2:#1b2944;--text:#f4f6ff;--muted:#9eabc5;--line:#2a3857;--accent:#9ba8ff;--accent2:#62e3c4;--danger:#ff8797;--shadow:0 18px 50px #0003}
+:root.light{color-scheme:light;--bg:#f2f5fc;--panel:#fff;--panel2:#eef2ff;--text:#172039;--muted:#687590;--line:#dce3f1;--accent:#596be4;--accent2:#168f79;--danger:#d94e68;--shadow:0 16px 40px #24345a14}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:22px 18px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101629;font-size:25px;font-weight:900;box-shadow:0 8px 24px #8295ff40}.brand h1{font-size:21px;margin:0;letter-spacing:-.6px}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px}.icon-btn,.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px}.icon-btn{width:42px;height:42px;font-size:18px}.hero{padding:26px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:25px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),color-mix(in srgb,var(--accent2) 9%,var(--panel)));box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent2)}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0}.hero p{margin:0;color:var(--muted);line-height:1.55;max-width:600px}.date{font-size:13px;color:var(--muted);margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow)}.stat .number{font-size:26px;font-weight:850;letter-spacing:-1px}.stat .caption{font-size:12px;color:var(--muted);margin-top:3px}.progress-track{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:12px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}.right-col{display:grid;gap:16px}.card h3{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.add{display:flex;gap:8px;margin-bottom:12px}.add input,.habit-input{min-width:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}.add input:focus,.habit-input:focus{border-color:var(--accent)}.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--accent2)));border:0;color:#101629;border-radius:12px;padding:0 17px;font-weight:850}.primary:active,.secondary:active,.icon-btn:active{transform:scale(.98)}.task{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--accent)}.task span{flex:1;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;color:var(--muted)}.delete{background:transparent;border:0;color:var(--muted);font-size:20px;padding:2px 7px}.delete:hover{color:var(--danger)}.empty{text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}.habit{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.emoji{font-size:22px}.habit-label{flex:1}.habit-label small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.check{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--accent2);font-size:18px}.check.active{background:color-mix(in srgb,var(--accent2) 16%,var(--panel));border-color:var(--accent2)}.timer{font-size:48px;font-weight:850;letter-spacing:1px;text-align:center;margin:8px 0}.timer-note{text-align:center;font-size:12px;color:var(--muted)}.timer-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}.secondary{padding:9px 14px}.habit-add{display:flex;gap:8px;margin-top:12px}.habit-add input{flex:1;min-width:0}.habit-add button{padding:0 12px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:13px;transition:.2s;box-shadow:var(--shadow);z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.install-banner{display:none;margin:0 0 16px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);align-items:center;justify-content:space-between;gap:10px}.install-banner.show{display:flex}.install-banner p{margin:0;font-size:13px}.install-banner button{padding:10px 13px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){.app{padding:16px 13px 32px}.layout{grid-template-columns:1fr}.hero{padding:21px}.stats{gap:8px}.stat{padding:13px}.stat .number{font-size:22px}.top{margin-bottom:17px}.brand h1{font-size:19px}.brand small{font-size:11px}.timer{font-size:43px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo" aria-hidden="true">↗</div><div><h1>LifeFlow</h1><small>Make today a little easier.</small></div></div>
+ <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">☼</button><button class="icon-btn" id="installTop" aria-label="Install app" title="Install app">⇩</button></div>
+</header>
+<div class="install-banner" id="installBanner"><p><strong>Install LifeFlow</strong><br><span class="muted">Add it to your home screen for quick access.</span></p><button class="primary" id="installBtn">Install</button></div>
+<section class="hero">
+ <div class="eyebrow">Your day, your pace</div>
+ <h2>Make room for<br>what matters.</h2>
+ <p>Keep your tasks simple, build small habits, and give yourself time to focus. Your information stays on this device.</p>
+ <div class="date" id="today"></div>
+</section>
+<section class="stats" aria-label="Daily progress">
+ <div class="stat"><div class="number" id="taskCount">0/0</div><div class="caption">Tasks completed</div></div>
+ <div class="stat"><div class="number" id="habitCount">0/3</div><div class="caption">Habits checked today</div></div>
+ <div class="stat"><div class="number" id="progressCount">0%</div><div class="caption">Today's progress<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div></div>
+</section>
+<main class="layout">
+ <section class="card">
+  <h3>Today's tasks</h3>
+  <form class="add" id="taskForm"><label class="sr-only" for="taskInput">New task</label><input id="taskInput" maxlength="120" placeholder="What do you need to do?" required autocomplete="off"><button class="primary" type="submit">Add</button></form>
+  <div id="tasks" aria-live="polite"></div>
+ </section>
+ <div class="right-col">
+  <section class="card">
+   <h3>Daily habits</h3><div id="habits"></div>
+   <form class="habit-add" id="habitForm"><label class="sr-only" for="habitInput">New habit</label><input class="habit-input" id="habitInput" maxlength="55" placeholder="Add your own habit..." required><button class="primary" type="submit">+</button></form>
+  </section>
+  <section class="card">
+   <h3>Focus session</h3><div class="timer-note" id="timerNote">A little focused time goes a long way.</div>
+   <div class="timer" id="timer">25:00</div>
+   <div class="timer-actions"><button class="primary" id="startBtn">Start</button><button class="secondary" id="resetBtn">Reset</button></div>
+  </section>
+ </div>
+</main>
+<div class="footer">LifeFlow 2.0 · Free · Private · Works offline after installation</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const STORAGE='lifeflow-v2';
+const dateKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const defaults=[{id:'h1',name:'Drink some water',emoji:'💧'},{id:'h2',name:'Move your body',emoji:'🚶'},{id:'h3',name:'Read or learn something',emoji:'📚'}];
+let data={tasks:[],habits:[],checks:{},checkDate:dateKey(),theme:'dark'};
+function load(){
+ try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved&&typeof saved==='object'){data={...data,...saved};if(!Array.isArray(data.tasks))data.tasks=[];if(!Array.isArray(data.habits)||!data.habits.length)data.habits=defaults.map(x=>({...x}));if(!data.checks||typeof data.checks!=='object')data.checks={};}}
+ catch(e){toast('Could not read saved data. Starting fresh.');}
+ if(!data.habits.length)data.habits=defaults.map(x=>({...x}));
+ if(data.checkDate!==dateKey()){data.checkDate=dateKey();data.checks={};persist(false)}
+}
+function persist(draw=true){try{localStorage.setItem(STORAGE,JSON.stringify(data));}catch(e){toast('Storage is full. Try deleting some tasks.')}if(draw)render()}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)}
+function render(){
+ const tasks=$('tasks');tasks.replaceChildren();
+ if(!data.tasks.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nothing on your list yet. Add one small task to get started ✨';tasks.append(empty)}
+ data.tasks.forEach(t=>{
+  const row=document.createElement('div');row.className='task'+(t.done?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.setAttribute('aria-label','Complete '+t.text);cb.addEventListener('change',()=>{t.done=cb.checked;persist()});
+  const span=document.createElement('span');span.textContent=t.text;
+  const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete '+t.text);del.addEventListener('click',()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);persist()});
+  row.append(cb,span,del);tasks.append(row);
+ });
+ const habits=$('habits');habits.replaceChildren();
+ data.habits.forEach(h=>{
+  const active=!!data.checks[h.id],row=document.createElement('div');row.className='habit';
+  const emoji=document.createElement('div');emoji.className='emoji';emoji.textContent=h.emoji||'⭐';
+  const label=document.createElement('div');label.className='habit-label';label.textContent=h.name;
+  const small=document.createElement('small');small.textContent=active?'Done for today':'Small steps count';label.append(small);
+  const btn=document.createElement('button');btn.type='button';btn.className='check'+(active?' active':'');btn.textContent=active?'✓':'+';btn.setAttribute('aria-label','Toggle '+h.name);btn.addEventListener('click',()=>{data.checks[h.id]=!data.checks[h.id];persist()});
+  row.append(emoji,label,btn);
+  if(!defaults.some(d=>d.id===h.id)){const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.setAttribute('aria-label','Delete habit '+h.name);del.addEventListener('click',()=>{data.habits=data.habits.filter(x=>x.id!==h.id);delete data.checks[h.id];persist()});row.append(del)}
+  habits.append(row);
+ });
+ const done=data.tasks.filter(t=>t.done).length,habitDone=data.habits.filter(h=>data.checks[h.id]).length;
+ $('taskCount').textContent=`${done}/${data.tasks.length}`;$('habitCount').textContent=`${habitDone}/${data.habits.length}`;
+ const total=data.tasks.length+data.habits.length,completed=done+habitDone,pct=total?Math.round(completed/total*100):0;
+ $('progressCount').textContent=pct+'%';$('progressFill').style.width=pct+'%';
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const value=$('taskInput').value.trim();if(!value)return;data.tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),text:value,done:false});$('taskInput').value='';persist();$('taskInput').focus()});
+$('habitForm').addEventListener('submit',e=>{e.preventDefault();const name=$('habitInput').value.trim();if(!name)return;data.habits.push({id:'custom-'+Date.now(),name,emoji:'⭐'});$('habitInput').value='';persist();toast('Habit added!')});
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+function setTheme(theme){data.theme=theme;document.documentElement.classList.toggle('light',theme==='light');$('themeBtn').textContent=theme==='light'?'☾':'☼';persist(false)}
+$('themeBtn').addEventListener('click',()=>setTheme(data.theme==='light'?'dark':'light'));
+let seconds=1500,interval=null;
+function showTime(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+$('startBtn').addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;$('startBtn').textContent='Resume';$('timerNote').textContent='Paused — take your time.';return}$('startBtn').textContent='Pause';$('timerNote').textContent='You are in a focus session.';interval=setInterval(()=>{seconds--;showTime();if(seconds<=0){clearInterval(interval);interval=null;$('startBtn').textContent='Start';$('timerNote').textContent='Session complete. Nice work!';toast('Focus session complete. Nice work!');if(navigator.vibrate)navigator.vibrate([150,80,150])}},1000)});
+$('resetBtn').addEventListener('click',()=>{clearInterval(interval);interval=null;seconds=1500;showTime();$('startBtn').textContent='Start';$('timerNote').textContent='A little focused time goes a long way.'});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBanner').classList.add('show')});
+async function install(){if(!installPrompt){toast('Use your browser menu and choose “Add to Home screen”.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBanner').classList.remove('show')}
+$('installBtn').addEventListener('click',install);$('installTop').addEventListener('click',install);
+window.addEventListener('appinstalled',()=>{$('installBanner').classList.remove('show');toast('LifeFlow installed!')});
+load();setTheme(data.theme);render();showTime();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline setup could not start.')));
+</script>
+</body>
+</html>
