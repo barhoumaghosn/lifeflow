@@ -3,117 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101629">
-<meta name="description" content="LifeFlow — plan your day, build habits, and focus. Free, private, and works offline.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifeFlow 2.0 — tasks, habits, focus and simple health tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>LifeFlow 2.0</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#141d32;--panel2:#1b2944;--text:#f4f6ff;--muted:#9eabc5;--line:#2a3857;--accent:#9ba8ff;--accent2:#62e3c4;--danger:#ff8797;--shadow:0 18px 50px #0003}
-:root.light{color-scheme:light;--bg:#f2f5fc;--panel:#fff;--panel2:#eef2ff;--text:#172039;--muted:#687590;--line:#dce3f1;--accent:#596be4;--accent2:#168f79;--danger:#d94e68;--shadow:0 16px 40px #24345a14}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
-button,input{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:22px 18px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101629;font-size:25px;font-weight:900;box-shadow:0 8px 24px #8295ff40}.brand h1{font-size:21px;margin:0;letter-spacing:-.6px}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px}.icon-btn,.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px}.icon-btn{width:42px;height:42px;font-size:18px}.hero{padding:26px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:25px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),color-mix(in srgb,var(--accent2) 9%,var(--panel)));box-shadow:var(--shadow)}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent2)}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0}.hero p{margin:0;color:var(--muted);line-height:1.55;max-width:600px}.date{font-size:13px;color:var(--muted);margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow)}.stat .number{font-size:26px;font-weight:850;letter-spacing:-1px}.stat .caption{font-size:12px;color:var(--muted);margin-top:3px}.progress-track{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:12px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .25s}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}.right-col{display:grid;gap:16px}.card h3{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.add{display:flex;gap:8px;margin-bottom:12px}.add input,.habit-input{min-width:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}.add input:focus,.habit-input:focus{border-color:var(--accent)}.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,var(--accent2)));border:0;color:#101629;border-radius:12px;padding:0 17px;font-weight:850}.primary:active,.secondary:active,.icon-btn:active{transform:scale(.98)}.task{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--accent)}.task span{flex:1;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;color:var(--muted)}.delete{background:transparent;border:0;color:var(--muted);font-size:20px;padding:2px 7px}.delete:hover{color:var(--danger)}.empty{text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}.habit{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.emoji{font-size:22px}.habit-label{flex:1}.habit-label small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.check{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--accent2);font-size:18px}.check.active{background:color-mix(in srgb,var(--accent2) 16%,var(--panel));border-color:var(--accent2)}.timer{font-size:48px;font-weight:850;letter-spacing:1px;text-align:center;margin:8px 0}.timer-note{text-align:center;font-size:12px;color:var(--muted)}.timer-actions{display:flex;justify-content:center;gap:8px;margin-top:12px}.secondary{padding:9px 14px}.habit-add{display:flex;gap:8px;margin-top:12px}.habit-add input{flex:1;min-width:0}.habit-add button{padding:0 12px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:13px;transition:.2s;box-shadow:var(--shadow);z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.install-banner{display:none;margin:0 0 16px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);align-items:center;justify-content:space-between;gap:10px}.install-banner.show{display:flex}.install-banner p{margin:0;font-size:13px}.install-banner button{padding:10px 13px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:720px){.app{padding:16px 13px 32px}.layout{grid-template-columns:1fr}.hero{padding:21px}.stats{gap:8px}.stat{padding:13px}.stat .number{font-size:22px}.top{margin-bottom:17px}.brand h1{font-size:19px}.brand small{font-size:11px}.timer{font-size:43px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--text:#edf4ff;--muted:#9aabc2;--accent:#6ee7d2;--blue:#7ca8ff;--line:#263850;--danger:#ff8b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 12px;max-width:980px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 44px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:2}
+.tabs button,.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 14px;font:inherit;white-space:nowrap}
+.tabs button.active,.btn.primary{background:var(--accent);color:#06221f;border-color:var(--accent);font-weight:700}
+.panel{background:linear-gradient(150deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 10px 30px #0002}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border-radius:16px}.stat strong{display:block;font-size:27px;margin-top:4px}
+input,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item span{overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#172d3a;border:1px solid #285b5a;padding:12px;border-radius:13px;color:#c9fff2;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top">
- <div class="brand"><div class="logo" aria-hidden="true">↗</div><div><h1>LifeFlow</h1><small>Make today a little easier.</small></div></div>
- <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">☼</button><button class="icon-btn" id="installTop" aria-label="Install app" title="Install app">⇩</button></div>
-</header>
-<div class="install-banner" id="installBanner"><p><strong>Install LifeFlow</strong><br><span class="muted">Add it to your home screen for quick access.</span></p><button class="primary" id="installBtn">Install</button></div>
-<section class="hero">
- <div class="eyebrow">Your day, your pace</div>
- <h2>Make room for<br>what matters.</h2>
- <p>Keep your tasks simple, build small habits, and give yourself time to focus. Your information stays on this device.</p>
- <div class="date" id="today"></div>
+<header><h1>🌊 LifeFlow 2.0</h1><p>Your day, your habits, your wellbeing.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="active" data-tab="home">Home</button><button data-tab="tasks">Tasks</button><button data-tab="habits">Habits</button><button data-tab="focus">Focus</button><button data-tab="health">Health</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>Welcome back 👋</h2><p class="muted">A simple place to organize your day and keep an eye on your wellbeing.</p><div class="grid">
+<div class="stat"><span class="muted">Tasks completed</span><strong id="homeTasks">0</strong></div>
+<div class="stat"><span class="muted">Habits checked today</span><strong id="homeHabits">0</strong></div>
+<div class="stat"><span class="muted">Water today</span><strong id="homeWater">0 ml</strong></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="homeSteps">0</strong></div>
+</div></div>
+<div class="panel"><h2>Quick note</h2><p class="muted">Health numbers are personal estimates and logs, not medical measurements. LifeFlow does not diagnose or replace professional advice.</p></div>
 </section>
-<section class="stats" aria-label="Daily progress">
- <div class="stat"><div class="number" id="taskCount">0/0</div><div class="caption">Tasks completed</div></div>
- <div class="stat"><div class="number" id="habitCount">0/3</div><div class="caption">Habits checked today</div></div>
- <div class="stat"><div class="number" id="progressCount">0%</div><div class="caption">Today's progress<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div></div>
+<section id="tasks" class="page hidden"><div class="panel"><h2>My tasks</h2><div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="100"><button class="btn primary" id="addTask">Add</button></div><div id="taskList"></div></div></section>
+<section id="habits" class="page hidden"><div class="panel"><h2>Daily habits</h2><div class="row"><input id="habitInput" placeholder="Add a habit…" maxlength="70"><button class="btn primary" id="addHabit">Add</button></div><div id="habitList"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><h2>Focus timer</h2><p class="muted">Choose a focus session and work at your own pace.</p><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">minutes : seconds</span></div><div class="row" style="margin-top:12px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div></div></section>
+<section id="health" class="page hidden">
+<div class="panel"><h2>❤️ Health overview</h2><div class="grid">
+<div class="stat"><span class="muted">Heart rate log</span><strong id="heartStat">— bpm</strong><span class="hint">Latest entry</span></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="stepStat">0</strong><span class="hint">Manually entered</span></div>
+<div class="stat"><span class="muted">Calories estimate</span><strong id="calStat">0 kcal</strong><span class="hint">From activity entries</span></div>
+<div class="stat"><span class="muted">Water today</span><strong id="waterStat">0 ml</strong><span class="hint">Logged water</span></div>
+<div class="stat"><span class="muted">Sleep last night</span><strong id="sleepStat">— h</strong><span class="hint">Hours entered</span></div>
+</div></div>
+<div class="panel"><h2>❤️ Heart rate</h2><p class="muted">Enter a reading from a real heart-rate monitor or smartwatch. Your phone alone cannot reliably measure your pulse in this app.</p><label for="heartInput">Heart rate (BPM)</label><input id="heartInput" type="number" min="30" max="220" inputmode="numeric" placeholder="e.g. 78"><button class="btn primary" id="saveHeart">Save reading</button><p class="hint" id="heartHistory"></p></div>
+<div class="panel"><h2>👟 Steps</h2><p class="muted">Enter the step count shown by your phone's health/fitness app.</p><label for="stepsInput">Steps today</label><input id="stepsInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="e.g. 4500"><button class="btn primary" id="saveSteps">Save steps</button></div>
+<div class="panel"><h2>🔥 Activity & calories</h2><p class="muted">This is a rough estimate based on the activity and duration you enter. Actual energy use varies by person.</p><label for="activityType">Activity</label><select id="activityType"><option value="3">Easy walking</option><option value="4">Brisk walking</option><option value="6">Cycling</option><option value="7">Jogging</option><option value="5">Dancing</option><option value="4">General exercise</option></select><label for="activityMinutes">Duration (minutes)</label><input id="activityMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="e.g. 30"><button class="btn primary" id="saveActivity">Add activity</button><div id="activityHistory" class="hint"></div></div>
+<div class="panel"><h2>💧 Water</h2><p class="muted">Log water you drink.</p><div class="row"><button class="btn" data-water="150">+150 ml</button><button class="btn" data-water="250">+250 ml</button><button class="btn" data-water="500">+500 ml</button></div><p id="waterMessage" class="hint"></p><button class="btn small" id="resetWater">Reset today's water</button></div>
+<div class="panel"><h2>😴 Sleep</h2><label for="sleepInput">Hours slept last night</label><input id="sleepInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="e.g. 8"><button class="btn primary" id="saveSleep">Save sleep</button></div>
+<div class="notice">Privacy: your entries stay in this browser on this device. They do not automatically sync between your phone and your dad's iPhone.</div>
 </section>
-<main class="layout">
- <section class="card">
-  <h3>Today's tasks</h3>
-  <form class="add" id="taskForm"><label class="sr-only" for="taskInput">New task</label><input id="taskInput" maxlength="120" placeholder="What do you need to do?" required autocomplete="off"><button class="primary" type="submit">Add</button></form>
-  <div id="tasks" aria-live="polite"></div>
- </section>
- <div class="right-col">
-  <section class="card">
-   <h3>Daily habits</h3><div id="habits"></div>
-   <form class="habit-add" id="habitForm"><label class="sr-only" for="habitInput">New habit</label><input class="habit-input" id="habitInput" maxlength="55" placeholder="Add your own habit..." required><button class="primary" type="submit">+</button></form>
-  </section>
-  <section class="card">
-   <h3>Focus session</h3><div class="timer-note" id="timerNote">A little focused time goes a long way.</div>
-   <div class="timer" id="timer">25:00</div>
-   <div class="timer-actions"><button class="primary" id="startBtn">Start</button><button class="secondary" id="resetBtn">Reset</button></div>
-  </section>
- </div>
+<footer>LifeFlow 2.0 · Your data stays on this device</footer>
 </main>
-<div class="footer">LifeFlow 2.0 · Free · Private · Works offline after installation</div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-'use strict';
 const $=id=>document.getElementById(id);
-const STORAGE='lifeflow-v2';
-const dateKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const defaults=[{id:'h1',name:'Drink some water',emoji:'💧'},{id:'h2',name:'Move your body',emoji:'🚶'},{id:'h3',name:'Read or learn something',emoji:'📚'}];
-let data={tasks:[],habits:[],checks:{},checkDate:dateKey(),theme:'dark'};
-function load(){
- try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved&&typeof saved==='object'){data={...data,...saved};if(!Array.isArray(data.tasks))data.tasks=[];if(!Array.isArray(data.habits)||!data.habits.length)data.habits=defaults.map(x=>({...x}));if(!data.checks||typeof data.checks!=='object')data.checks={};}}
- catch(e){toast('Could not read saved data. Starting fresh.');}
- if(!data.habits.length)data.habits=defaults.map(x=>({...x}));
- if(data.checkDate!==dateKey()){data.checkDate=dateKey();data.checks={};persist(false)}
-}
-function persist(draw=true){try{localStorage.setItem(STORAGE,JSON.stringify(data));}catch(e){toast('Storage is full. Try deleting some tasks.')}if(draw)render()}
-function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)}
-function render(){
- const tasks=$('tasks');tasks.replaceChildren();
- if(!data.tasks.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nothing on your list yet. Add one small task to get started ✨';tasks.append(empty)}
- data.tasks.forEach(t=>{
-  const row=document.createElement('div');row.className='task'+(t.done?' done':'');
-  const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.setAttribute('aria-label','Complete '+t.text);cb.addEventListener('change',()=>{t.done=cb.checked;persist()});
-  const span=document.createElement('span');span.textContent=t.text;
-  const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete '+t.text);del.addEventListener('click',()=>{data.tasks=data.tasks.filter(x=>x.id!==t.id);persist()});
-  row.append(cb,span,del);tasks.append(row);
- });
- const habits=$('habits');habits.replaceChildren();
- data.habits.forEach(h=>{
-  const active=!!data.checks[h.id],row=document.createElement('div');row.className='habit';
-  const emoji=document.createElement('div');emoji.className='emoji';emoji.textContent=h.emoji||'⭐';
-  const label=document.createElement('div');label.className='habit-label';label.textContent=h.name;
-  const small=document.createElement('small');small.textContent=active?'Done for today':'Small steps count';label.append(small);
-  const btn=document.createElement('button');btn.type='button';btn.className='check'+(active?' active':'');btn.textContent=active?'✓':'+';btn.setAttribute('aria-label','Toggle '+h.name);btn.addEventListener('click',()=>{data.checks[h.id]=!data.checks[h.id];persist()});
-  row.append(emoji,label,btn);
-  if(!defaults.some(d=>d.id===h.id)){const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.setAttribute('aria-label','Delete habit '+h.name);del.addEventListener('click',()=>{data.habits=data.habits.filter(x=>x.id!==h.id);delete data.checks[h.id];persist()});row.append(del)}
-  habits.append(row);
- });
- const done=data.tasks.filter(t=>t.done).length,habitDone=data.habits.filter(h=>data.checks[h.id]).length;
- $('taskCount').textContent=`${done}/${data.tasks.length}`;$('habitCount').textContent=`${habitDone}/${data.habits.length}`;
- const total=data.tasks.length+data.habits.length,completed=done+habitDone,pct=total?Math.round(completed/total*100):0;
- $('progressCount').textContent=pct+'%';$('progressFill').style.width=pct+'%';
-}
-$('taskForm').addEventListener('submit',e=>{e.preventDefault();const value=$('taskInput').value.trim();if(!value)return;data.tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),text:value,done:false});$('taskInput').value='';persist();$('taskInput').focus()});
-$('habitForm').addEventListener('submit',e=>{e.preventDefault();const name=$('habitInput').value.trim();if(!name)return;data.habits.push({id:'custom-'+Date.now(),name,emoji:'⭐'});$('habitInput').value='';persist();toast('Habit added!')});
-$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-function setTheme(theme){data.theme=theme;document.documentElement.classList.toggle('light',theme==='light');$('themeBtn').textContent=theme==='light'?'☾':'☼';persist(false)}
-$('themeBtn').addEventListener('click',()=>setTheme(data.theme==='light'?'dark':'light'));
-let seconds=1500,interval=null;
-function showTime(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
-$('startBtn').addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;$('startBtn').textContent='Resume';$('timerNote').textContent='Paused — take your time.';return}$('startBtn').textContent='Pause';$('timerNote').textContent='You are in a focus session.';interval=setInterval(()=>{seconds--;showTime();if(seconds<=0){clearInterval(interval);interval=null;$('startBtn').textContent='Start';$('timerNote').textContent='Session complete. Nice work!';toast('Focus session complete. Nice work!');if(navigator.vibrate)navigator.vibrate([150,80,150])}},1000)});
-$('resetBtn').addEventListener('click',()=>{clearInterval(interval);interval=null;seconds=1500;showTime();$('startBtn').textContent='Start';$('timerNote').textContent='A little focused time goes a long way.'});
-let installPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBanner').classList.add('show')});
-async function install(){if(!installPrompt){toast('Use your browser menu and choose “Add to Home screen”.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBanner').classList.remove('show')}
-$('installBtn').addEventListener('click',install);$('installTop').addEventListener('click',install);
-window.addEventListener('appinstalled',()=>{$('installBanner').classList.remove('show');toast('LifeFlow installed!')});
-load();setTheme(data.theme);render();showTime();
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>toast('Offline setup could not start.')));
+const today=()=>new Date().toISOString().slice(0,10);
+const load=()=>{try{return JSON.parse(localStorage.getItem('lifeflow_v2')||'{}')}catch{return {}}};
+let db=load(); db.tasks=db.tasks||[];db.habits=db.habits||[];db.health=db.health||{};db.health[today()]=db.health[today()]||{steps:0,water:0,calories:0,activities:[],hearts:[]};
+const day=()=>db.health[today()];
+function save(){localStorage.setItem('lifeflow_v2',JSON.stringify(db));render()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));}));
+function addItem(input,list){let v=$(input).value.trim();if(!v)return;db[list].push({text:v,done:false});$(input).value='';save()}
+$('addTask').onclick=()=>addItem('taskInput','tasks');$('addHabit').onclick=()=>addItem('habitInput','habits');
+function renderList(id,list){$(id).innerHTML='';db[list].forEach((x,i)=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=x.text;s.className=x.done?'done':'';let c=document.createElement('input');c.type='checkbox';c.checked=x.done;c.style.width='22px';c.onchange=()=>{x.done=c.checked;save()};let r=document.createElement('button');r.className='btn small';r.textContent='Delete';r.onclick=()=>{db[list].splice(i,1);save()};let left=document.createElement('div');left.className='row';left.append(c,s);left.style.flex='1';d.append(left,r);$(id).append(d)})}
+let seconds=1500, timer=null;
+function showTimer(){$('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+$('startTimer').onclick=()=>{if(timer)return;timer=setInterval(()=>{if(seconds>0){seconds--;showTimer()}else{clearInterval(timer);timer=null;alert('Focus session complete!')}},1000)};
+$('pauseTimer').onclick=()=>{clearInterval(timer);timer=null};$('resetTimer').onclick=()=>{clearInterval(timer);timer=null;seconds=1500;showTimer()};
+$('saveHeart').onclick=()=>{let n=Number($('heartInput').value);if(n<30||n>220||!n){alert('Enter a valid reading from your monitor.');return}day().hearts.unshift({value:n,date:new Date().toLocaleTimeString()});$('heartInput').value='';save()};
+$('saveSteps').onclick=()=>{let n=Number($('stepsInput').value);if(!Number.isFinite(n)||n<0){alert('Enter a valid step count.');return}day().steps=Math.floor(n);save()};
+$('saveActivity').onclick=()=>{let mins=Number($('activityMinutes').value),met=Number($('activityType').value);if(!mins||mins<1||mins>600){alert('Enter activity duration in minutes.');return}let kcal=Math.round(met*3.5*60/200*mins);day().calories+=kcal;day().activities.unshift({name:$('activityType').selectedOptions[0].text,mins,kcal});$('activityMinutes').value='';save()};
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>{day().water+=Number(b.dataset.water);save()});
+$('resetWater').onclick=()=>{day().water=0;save()};
+$('saveSleep').onclick=()=>{let n=Number($('sleepInput').value);if(!Number.isFinite(n)||n<0||n>24){alert('Enter hours between 0 and 24.');return}db.sleep={date:today(),hours:n};save()};
+function render(){renderList('taskList','tasks');renderList('habitList','habits');let d=day();$('heartStat').textContent=(d.hearts[0]?.value??'—')+' bpm';$('stepStat').textContent=d.steps.toLocaleString();$('calStat').textContent=d.calories+' kcal';$('waterStat').textContent=d.water+' ml';$('sleepStat').textContent=(db.sleep?.date===today()?db.sleep.hours:'—')+' h';$('heartHistory').textContent=d.hearts.length?'Latest reading: '+d.hearts[0].value+' bpm at '+d.hearts[0].date:'';$('activityHistory').textContent=d.activities.map(a=>`${a.name}: ${a.mins} min · about ${a.kcal} kcal`).join(' | ');$('waterMessage').textContent='Today: '+d.water+' ml';$('homeTasks').textContent=db.tasks.filter(t=>t.done).length+' / '+db.tasks.length;$('homeHabits').textContent=db.habits.filter(h=>h.done).length;$('homeWater').textContent=d.water+' ml';$('homeSteps').textContent=d.steps.toLocaleString()}
+render();showTimer();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifeFlow 2.0 — tasks, habits, focus and simple health tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LifeFlow 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--text:#edf4ff;--muted:#9aabc2;--accent:#6ee7d2;--blue:#7ca8ff;--line:#263850;--danger:#ff8b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 12px;max-width:980px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 44px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:2}
+.tabs button,.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 14px;font:inherit;white-space:nowrap}
+.tabs button.active,.btn.primary{background:var(--accent);color:#06221f;border-color:var(--accent);font-weight:700}
+.panel{background:linear-gradient(150deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 10px 30px #0002}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border-radius:16px}.stat strong{display:block;font-size:27px;margin-top:4px}
+input,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item span{overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#172d3a;border:1px solid #285b5a;padding:12px;border-radius:13px;color:#c9fff2;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>🌊 LifeFlow 2.0</h1><p>Your day, your habits, your wellbeing.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="active" data-tab="home">Home</button><button data-tab="tasks">Tasks</button><button data-tab="habits">Habits</button><button data-tab="focus">Focus</button><button data-tab="health">Health</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>Welcome back 👋</h2><p class="muted">A simple place to organize your day and keep an eye on your wellbeing.</p><div class="grid">
+<div class="stat"><span class="muted">Tasks completed</span><strong id="homeTasks">0</strong></div>
+<div class="stat"><span class="muted">Habits checked today</span><strong id="homeHabits">0</strong></div>
+<div class="stat"><span class="muted">Water today</span><strong id="homeWater">0 ml</strong></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="homeSteps">0</strong></div>
+</div></div>
+<div class="panel"><h2>Quick note</h2><p class="muted">Health numbers are personal estimates and logs, not medical measurements. LifeFlow does not diagnose or replace professional advice.</p></div>
+</section>
+<section id="tasks" class="page hidden"><div class="panel"><h2>My tasks</h2><div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="100"><button class="btn primary" id="addTask">Add</button></div><div id="taskList"></div></div></section>
+<section id="habits" class="page hidden"><div class="panel"><h2>Daily habits</h2><div class="row"><input id="habitInput" placeholder="Add a habit…" maxlength="70"><button class="btn primary" id="addHabit">Add</button></div><div id="habitList"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><h2>Focus timer</h2><p class="muted">Choose a focus session and work at your own pace.</p><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">minutes : seconds</span></div><div class="row" style="margin-top:12px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div></div></section>
+<section id="health" class="page hidden">
+<div class="panel"><h2>❤️ Health overview</h2><div class="grid">
+<div class="stat"><span class="muted">Heart rate log</span><strong id="heartStat">— bpm</strong><span class="hint">Latest entry</span></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="stepStat">0</strong><span class="hint">Manually entered</span></div>
+<div class="stat"><span class="muted">Calories estimate</span><strong id="calStat">0 kcal</strong><span class="hint">From activity entries</span></div>
+<div class="stat"><span class="muted">Water today</span><strong id="waterStat">0 ml</strong><span class="hint">Logged water</span></div>
+<div class="stat"><span class="muted">Sleep last night</span><strong id="sleepStat">— h</strong><span class="hint">Hours entered</span></div>
+</div></div>
+<div class="panel"><h2>❤️ Heart rate</h2><p class="muted">Enter a reading from a real heart-rate monitor or smartwatch. Your phone alone cannot reliably measure your pulse in this app.</p><label for="heartInput">Heart rate (BPM)</label><input id="heartInput" type="number" min="30" max="220" inputmode="numeric" placeholder="e.g. 78"><button class="btn primary" id="saveHeart">Save reading</button><p class="hint" id="heartHistory"></p></div>
+<div class="panel"><h2>👟 Steps</h2><p class="muted">Enter the step count shown by your phone's health/fitness app.</p><label for="stepsInput">Steps today</label><input id="stepsInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="e.g. 4500"><button class="btn primary" id="saveSteps">Save steps</button></div>
+<div class="panel"><h2>🔥 Activity & calories</h2><p class="muted">This is a rough estimate based on the activity and duration you enter. Actual energy use varies by person.</p><label for="activityType">Activity</label><select id="activityType"><option value="3">Easy walking</option><option value="4">Brisk walking</option><option value="6">Cycling</option><option value="7">Jogging</option><option value="5">Dancing</option><option value="4">General exercise</option></select><label for="activityMinutes">Duration (minutes)</label><input id="activityMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="e.g. 30"><button class="btn primary" id="saveActivity">Add activity</button><div id="activityHistory" class="hint"></div></div>
+<div class="panel"><h2>💧 Water</h2><p class="muted">Log water you drink.</p><div class="row"><button class="btn" data-water="150">+150 ml</button><button class="btn" data-water="250">+250 ml</button><button class="btn" data-w<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifeFlow 2.0 — tasks, habits, focus and simple health tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LifeFlow 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--text:#edf4ff;--muted:#9aabc2;--accent:#6ee7d2;--blue:#7ca8ff;--line:#263850;--danger:#ff8b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 12px;max-width:980px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 44px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:2}
+.tabs button,.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 14px;font:inherit;white-space:nowrap}
+.tabs button.active,.btn.primary{background:var(--accent);color:#06221f;border-color:var(--accent);font-weight:700}
+.panel{background:linear-gradient(150deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 10px 30px #0002}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border-radius:16px}.stat strong{display:block;font-size:27px;margin-top:4px}
+input,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item span{overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#172d3a;border:1px solid #285b5a;padding:12px;border-radius:13px;color:#c9fff2;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>🌊 LifeFlow 2.0</h1><p>Your day, your habits, your wellbeing.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="active" data-tab="home">Home</button><button data-tab="tasks">Tasks</button><button data-tab="habits">Habits</button><button data-tab="focus">Focus</button><button data-tab="health">Health</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>Welcome back 👋</h2><p class="muted">A simple place to organize your day and keep an eye on your wellbeing.</p><div class="grid">
+<div class="stat"><span class="muted">Tasks completed</span><strong id="homeTasks">0</strong></div>
+<div class="stat"><span class="muted">Habits checked today</span><strong id="homeHabits">0</strong></div>
+<div class="stat"><span class="muted">Water today</span><strong id="homeWater">0 ml</strong></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="homeSteps">0</strong></div>
+</div></div>
+<div class="panel"><h2>Quick note</h2><p class="muted">Health numbers are personal estimates and logs, not medical measurements. LifeFlow does not diagnose or replace professional advice.</p></div>
+</section>
+<section id="tasks" class="page hidden"><div class="panel"><h2>My tasks</h2><div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="100"><button class="btn primary" id="addTask">Add</button></div><div id="taskList"></div></div></section>
+<section id="habits" class="page hidden"><div class="panel"><h2>Daily habits</h2><div class="row"><input id="habitInput" placeholder="Add a habit…" maxlength="70"><button class="btn primary" id="addHabit">Add</button></div><div id="habitList"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><h2>Focus timer</h2><p class="muted">Choose a focus session and work at your own pace.</p><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">minutes : seconds</span></div><div class="row" style="margin-top:12px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div></div></section>
+<section id="health" class="page hidden">
+<div class="panel"><h2>❤️ Health overview</h2><div class="grid">
+<div class="stat"><span class="muted">Heart rate log</span><strong id="heartStat">— bpm</strong><span class="hint">Latest entry</span></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="stepStat">0</strong><span class="hint">Manually entered</span></div>
+<div class="stat"><span class="muted">Calories estimate</span><strong id="calStat">0 kcal</strong><span class="hint">From activity entries</span></div>
+<div class="stat"><span class="muted">Water today</span><strong id="waterStat">0 ml</strong><span class="hint">Logged water</span></div>
+<div class="stat"><span class="muted">Sleep last night</span><strong id="sleepStat">— h</strong><span class="hint">Hours entered</span></div>
+</div></div>
+<div class="panel"><h2>❤️ Heart rate</h2><p class="muted">Enter a reading from a real heart-rate monitor or smartwatch. Your phone alone cannot reliably measure your pulse in this app.</p><label for="heartInput">Heart rate (BPM)</label><input id="heartInput" type="number" min="30" max="220" inputmode="numeric" placeholder="e.g. 78"><button class="btn primary" id="saveHeart">Save reading</button><p class="hint" id="heartHistory"></p></div>
+<div class="panel"><h2>👟 Steps</h2><p class="muted">Enter the step count shown by your phone's health/fitness app.</p><label for="stepsInput">Steps today</label><input id="stepsInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="e.g. 4500"><button class="btn primary" id="saveSteps">Save steps</button></div>
+<div class="panel"><h2>🔥 Activity & calories</h2><p class="muted">This is a rough estimate based on the activity and duration you enter. Actual energy use varies by person.</p><label for="activityType">Activity</label><select id="activityType"><option value="3">Easy walking</option><option value="4">Brisk walking</option><option value="6">Cycling</option><option value="7">Jogging</option><option value="5">Dancing</option><option value="4">General exercise</option></select><label for="activityMinutes">Duration (minutes)</label><input id="activityMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="e.g. 30"><button class="btn primary" id="saveActivity">Add activity</button><div id="activityHistory" class="hint"></div></div>
+<div class="panel"><h2>💧 Water</h2><p class="muted">Log water you drink.</p><div class="row"><button class="btn" data-water="150">+150 ml</button><button class="btn" data-water="250">+250 ml</button><button class="btn" data-water="500">+500 ml</button></div><p id="waterMessage" class="hint"></p><button class="btn small" id="resetWater">Reset today's water</button></div>
+<div class="panel"><h2>😴 Sleep</h2><label for="sleepInput">Hours slept last night</label><input id="sleepInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="e.g. 8"><button class="btn primary" id="saveSleep">Save sleep</button></div>
+<div class="notice">Privacy: your entries stay in this browser on this device. They do not automatically sync between your phone and your dad's iPhone.</div>
+</section>
+<footer>LifeFlow 2.0 · Your data stays on this device</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const load=()=>{try{return JSON.parse(localStorage.getItem('lifeflow_v2')||'{}')}catch{return {}}};
+let db=load(); db.tasks=db.tasks||[];db.habits=db.habits||[];db.health=db.health||{};db.health[today()]=db.health[today()]||{steps:0,water:0,calories:0,activities:[],hearts:[]};
+const day=()=>db.health[today()];
+function save(){localStorage.setItem('lifeflow_v2',JSON.stringify(db));render()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));}));
+function addItem(input,list){let v=$(input).value.trim();if(!v)return;db[list].push({text:v,done:false});$(input).value='';save()}
+$('addTask').onclick=()=>addItem('taskInput','tasks');$('addHabit').onclick=()=>addItem('habitInput','habits');
+function renderList(id,list){$(id).innerHTML='';db[list].forEach((x,i)=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=x.text;s.className=x.done?'done':'';let c=document.createElement('input');c.type='checkbox';c.checked=x.done;c.style.width='22px';c.onchange=()=>{x.done=c.checked;save()};let r=document.createElement('button');r.className='btn small';r.textContent='Delete';r.onclick=()=>{db[list].splice(i,1);save()};let left=document.createElement('div');left.className='row';left.append(c,s);left.style.flex='1';d.append(left,r);$(id).append(d)})}
+let seconds=1500, timer=null;
+function showTimer(){$('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+$('startTimer').onclick=()=>{if(timer)return;timer=setInterval(()=>{if(seconds>0){seconds--;showTimer()}else{clearInterval(timer);timer=null;alert('Focus session complete!')}},1000)};
+$('pauseTimer').onclick=()=>{clearInterval(timer);timer=null};$('resetTimer').onclick=()=>{clearInterval(timer);timer=null;seconds=1500;showTimer()};
+$('saveHeart').onclick=()=>{let n=Number($('heartInput').value);if(n<30||n>220||!n){alert('Enter a valid reading from your monitor.');return}day().hearts.unshift({value:n,date:new Date().toLocaleTimeString()});$('heartInput').value='';save()};
+$('saveSteps').onclick=()=>{let n=Number($('stepsInput').value);if(!Number.isFinite(n)||n<0){alert('Enter a valid step count.');return}day().steps=Math.floor(n);save()};
+$('saveActivity').onclick=()=>{let mins=Number($('activityMinutes').value),met=Number($('activityType').value);if(!mins||mins<1||mins>600){alert('Enter activity duration in minutes.');return}let kcal=Math.round(met*3.5*60/200*mins);day().calories+=kcal;day().activities.unshift({name:$('activityType').selectedOptions[0].text,mins,kcal});$('activityMinutes').value='';save()};
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>{day().water+=Number(b.dataset.water);save()});
+$('resetWater').onclick=()=>{day().water=0;save()};
+$('saveSleep').onclick=()=>{let n=Number($('sleepInput').value);if(!Number.isFinite(n)||n<0||n>24){alert('Enter hours between 0 and 24.');return}db.sleep={date:today(),hours:n};save()};
+function render(){renderList('taskList','tasks');renderList('habitList','habits');let d=day();$('heartStat').textContent=(d.hearts[0]?.value??'—')+' bpm';$('stepStat').textContent=d.steps.toLocaleString();$('calStat').textContent=d.calories+' kcal';$('waterStat').textContent=d.water+' ml';$('sleepStat').textContent=(db.sleep?.date===today()?db.sleep.hours:'—')+' h';$('heartHistory').textContent=d.hearts.length?'Latest reading: '+d.hearts[0].value+' bpm at '+d.hearts[0].date:'';$('activityHistory').textContent=d.activities.map(a=>`${a.name}: ${a.mins} min · about ${a.kcal} kcal`).join(' | ');$('waterMessage').textContent='Today: '+d.water+' ml';$('homeTasks').textContent=db.tasks.filter(t=>t.done).length+' / '+db.tasks.length;$('homeHabits').textContent=db.habits.filter(h=>h.done).length;$('homeWater').textContent=d.water+' ml';$('homeSteps').textContent=d.steps.toLocaleString()}
+render();showTimer();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifeFlow 2.0 — tasks, habits, focus and simple health tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LifeFlow 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--text:#edf4ff;--muted:#9aabc2;--accent:#6ee7d2;--blue:#7ca8ff;--line:#263850;--danger:#ff8b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 12px;max-width:980px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 44px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:2}
+.tabs button,.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 14px;font:inherit;white-space:nowrap}
+.tabs button.active,.btn.primary{background:var(--accent);color:#06221f;border-color:var(--accent);font-weight:700}
+.panel{background:linear-gradient(150deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 10px 30px #0002}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border-radius:16px}.stat strong{display:block;font-size:27px;margin-top:4px}
+input,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item span{overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#172d3a;border:1px solid #285b5a;padding:12px;border-radius:13px;color:#c9fff2;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>🌊 LifeFlow 2.0</h1><p>Your day, your habits, your wellbeing.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="active" data-tab="home">Home</button><button data-tab="tasks">Tasks</button><button data-tab="habits">Habits</button><button data-tab="focus">Focus</button><button data-tab="health">Health</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>Welcome back 👋</h2><p class="muted">A simple place to organize your day and keep an eye on your wellbeing.</p><div class="grid">
+<div class="stat"><span class="muted">Tasks completed</span><strong id="homeTasks">0</strong></div>
+<div class="stat"><span class="muted">Habits checked today</span><strong id="homeHabits">0</strong></div>
+<div class="stat"><span class="muted">Water today</span><strong id="homeWater">0 ml</strong></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="homeSteps">0</strong></div>
+</div></div>
+<div class="panel"><h2>Quick note</h2><p class="muted">Health numbers are personal estimates and logs, not medical measurements. LifeFlow does not diagnose or replace professional advice.</p></div>
+</section>
+<section id="tasks" class="page hidden"><div class="panel"><h2>My tasks</h2><div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="100"><button class="btn primary" id="addTask">Add</button></div><div id="taskList"></div></div></section>
+<section id="habits" class="page hidden"><div class="panel"><h2>Daily habits</h2><div class="row"><input id="habitInput" placeholder="Add a habit…" maxlength="70"><button class="btn primary" id="addHabit">Add</button></div><div id="habitList"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><h2>Focus timer</h2><p class="muted">Choose a focus session and work at your own pace.</p><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">minutes : seconds</span></div><div class="row" style="margin-top:12px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div></div></section>
+<section id="health" class="page hidden">
+<div class="panel"><h2>❤️ Health overview</h2><div class="grid">
+<div class="stat"><span class="muted">Heart rate log</span><strong id="heartStat">— bpm</strong><span class="hint">Latest entry</span></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="stepStat">0</strong><span class="hint">Manually entered</span></div>
+<div class="stat"><span class="muted">Calories estimate</span><strong id="calStat">0 kcal</strong><span class="hint">From activity entries</span></div>
+<div class="stat"><span class="muted">Water today</span><strong id="waterStat">0 ml</strong><span class="hint">Logged water</span></div>
+<div class="stat"><span class="muted">Sleep last night</span><strong id="sleepStat">— h</strong><span class="hint">Hours entered</span></div>
+</div></div>
+<div class="panel"><h2>❤️ Heart rate</h2><p class="muted">Enter a reading from a real heart-rate monitor or smartwatch. Your phone alone cannot reliably measure your pulse in this app.</p><label for="heartInput">Heart rate (BPM)</label><input id="heartInput" type="number" min="30" max="220" inputmode="numeric" placeholder="e.g. 78"><button class="btn primary" id="saveHeart">Save reading</button><p class="hint" id="heartHistory"></p></div>
+<div class="panel"><h2>👟 Steps</h2><p class="muted">Enter the step count shown by your phone's health/fitness app.</p><label for="stepsInput">Steps today</label><input id="stepsInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="e.g. 4500"><button class="btn primary" id="saveSteps">Save steps</button></div>
+<div class="panel"><h2>🔥 Activity & calories</h2><p class="muted">This is a rough estimate based on the activity and duration you enter. Actual energy use varies by person.</p><label for="activityType">Activity</label><select id="activityType"><option value="3">Easy walking</option><option value="4">Brisk walking</option><option value="6">Cycling</option><option value="7">Jogging</option><option value="5">Dancing</option><option value="4">General exercise</option></select><label for="activityMinutes">Duration (minutes)</label><input id="activityMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="e.g. 30"><button class="btn primary" id="saveActivity">Add activity</button><div id="activityHistory" class="hint"></div></div>
+<div class="panel"><h2>💧 Water</h2><p class="muted">Log water you drink.</p><div class="row"><button class="btn" data-water="150">+150 ml</button><button class="btn" data-water="250">+250 ml</button><button class="btn" data-w<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifeFlow 2.0 — tasks, habits, focus and simple health tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LifeFlow 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--text:#edf4ff;--muted:#9aabc2;--accent:#6ee7d2;--blue:#7ca8ff;--line:#263850;--danger:#ff8b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 12px;max-width:980px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 44px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:2}
+.tabs button,.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 14px;font:inherit;white-space:nowrap}
+.tabs button.active,.btn.primary{background:var(--accent);color:#06221f;border-color:var(--accent);font-weight:700}
+.panel{background:linear-gradient(150deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 10px 30px #0002}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border-radius:16px}.stat strong{display:block;font-size:27px;margin-top:4px}
+input,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item span{overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#172d3a;border:1px solid #285b5a;padding:12px;border-radius:13px;color:#c9fff2;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>🌊 LifeFlow 2.0</h1><p>Your day, your habits, your wellbeing.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="active" data-tab="home">Home</button><button data-tab="tasks">Tasks</button><button data-tab="habits">Habits</button><button data-tab="focus">Focus</button><button data-tab="health">Health</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>Welcome back 👋</h2><p class="muted">A simple place to organize your day and keep an eye on your wellbeing.</p><div class="grid">
+<div class="stat"><span class="muted">Tasks completed</span><strong id="homeTasks">0</strong></div>
+<div class="stat"><span class="muted">Habits checked today</span><strong id="homeHabits">0</strong></div>
+<div class="stat"><span class="muted">Water today</span><strong id="homeWater">0 ml</strong></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="homeSteps">0</strong></div>
+</div></div>
+<div class="panel"><h2>Quick note</h2><p class="muted">Health numbers are personal estimates and logs, not medical measurements. LifeFlow does not diagnose or replace professional advice.</p></div>
+</section>
+<section id="tasks" class="page hidden"><div class="panel"><h2>My tasks</h2><div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="100"><button class="btn primary" id="addTask">Add</button></div><div id="taskList"></div></div></section>
+<section id="habits" class="page hidden"><div class="panel"><h2>Daily habits</h2><div class="row"><input id="habitInput" placeholder="Add a habit…" maxlength="70"><button class="btn primary" id="addHabit">Add</button></div><div id="habitList"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><h2>Focus timer</h2><p class="muted">Choose a focus session and work at your own pace.</p><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">minutes : seconds</span></div><div class="row" style="margin-top:12px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div></div></section>
+<section id="health" class="page hidden">
+<div class="panel"><h2>❤️ Health overview</h2><div class="grid">
+<div class="stat"><span class="muted">Heart rate log</span><strong id="heartStat">— bpm</strong><span class="hint">Latest entry</span></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="stepStat">0</strong><span class="hint">Manually entered</span></div>
+<div class="stat"><span class="muted">Calories estimate</span><strong id="calStat">0 kcal</strong><span class="hint">From activity entries</span></div>
+<div class="stat"><span class="muted">Water today</span><strong id="waterStat">0 ml</strong><span class="hint">Logged water</span></div>
+<div class="stat"><span class="muted">Sleep last night</span><strong id="sleepStat">— h</strong><span class="hint">Hours entered</span></div>
+</div></div>
+<div class="panel"><h2>❤️ Heart rate</h2><p class="muted">Enter a reading from a real heart-rate monitor or smartwatch. Your phone alone cannot reliably measure your pulse in this app.</p><label for="heartInput">Heart rate (BPM)</label><input id="heartInput" type="number" min="30" max="220" inputmode="numeric" placeholder="e.g. 78"><button class="btn primary" id="saveHeart">Save reading</button><p class="hint" id="heartHistory"></p></div>
+<div class="panel"><h2>👟 Steps</h2><p class="muted">Enter the step count shown by your phone's health/fitness app.</p><label for="stepsInput">Steps today</label><input id="stepsInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="e.g. 4500"><button class="btn primary" id="saveSteps">Save steps</button></div>
+<div class="panel"><h2>🔥 Activity & calories</h2><p class="muted">This is a rough estimate based on the activity and duration you enter. Actual energy use varies by person.</p><label for="activityType">Activity</label><select id="activityType"><option value="3">Easy walking</option><option value="4">Brisk walking</option><option value="6">Cycling</option><option value="7">Jogging</option><option value="5">Dancing</option><option value="4">General exercise</option></select><label for="activityMinutes">Duration (minutes)</label><input id="activityMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="e.g. 30"><button class="btn primary" id="saveActivity">Add activity</button><div id="activityHistory" class="hint"></div></div>
+<div class="panel"><h2>💧 Water</h2><p class="muted">Log water you drink.</p><div class="row"><button class="btn" data-water="150">+150 ml</button><button class="btn" data-water="250">+250 ml</button><button class="btn" data-water="500">+500 ml</button></div><p id="waterMessage" class="hint"></p><button class="btn small" id="resetWater">Reset today's water</button></div>
+<div class="panel"><h2>😴 Sleep</h2><label for="sleepInput">Hours slept last night</label><input id="sleepInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="e.g. 8"><button class="btn primary" id="saveSleep">Save sleep</button></div>
+<div class="notice">Privacy: your entries stay in this browser on this device. They do not automatically sync between your phone and your dad's iPhone.</div>
+</section>
+<footer>LifeFlow 2.0 · Your data stays on this device</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const load=()=>{try{return JSON.parse(localStorage.getItem('lifeflow_v2')||'{}')}catch{return {}}};
+let db=load(); db.tasks=db.tasks||[];db.habits=db.habits||[];db.health=db.health||{};db.health[today()]=db.health[today()]||{steps:0,water:0,calories:0,activities:[],hearts:[]};
+const day=()=>db.health[today()];
+function save(){localStorage.setItem('lifeflow_v2',JSON.stringify(db));render()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));}));
+function addItem(input,list){let v=$(input).value.trim();if(!v)return;db[list].push({text:v,done:false});$(input).value='';save()}
+$('addTask').onclick=()=>addItem('taskInput','tasks');$('addHabit').onclick=()=>addItem('habitInput','habits');
+function renderList(id,list){$(id).innerHTML='';db[list].forEach((x,i)=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=x.text;s.className=x.done?'done':'';let c=document.createElement('input');c.type='checkbox';c.checked=x.done;c.style.width='22px';c.onchange=()=>{x.done=c.checked;save()};let r=document.createElement('button');r.className='btn small';r.textContent='Delete';r.onclick=()=>{db[list].splice(i,1);save()};let left=document.createElement('div');left.className='row';left.append(c,s);left.style.flex='1';d.append(left,r);$(id).append(d)})}
+let seconds=1500, timer=null;
+function showTimer(){$('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+$('startTimer').onclick=()=>{if(timer)return;timer=setInterval(()=>{if(seconds>0){seconds--;showTimer()}else{clearInterval(timer);timer=null;alert('Focus session complete!')}},1000)};
+$('pauseTimer').onclick=()=>{clearInterval(timer);timer=null};$('resetTimer').onclick=()=>{clearInterval(timer);timer=null;seconds=1500;showTimer()};
+$('saveHeart').onclick=()=>{let n=Number($('heartInput').value);if(n<30||n>220||!n){alert('Enter a valid reading from your monitor.');return}day().hearts.unshift({value:n,date:new Date().toLocaleTimeString()});$('heartInput').value='';save()};
+$('saveSteps').onclick=()=>{let n=Number($('stepsInput').value);if(!Number.isFinite(n)||n<0){alert('Enter a valid step count.');return}day().steps=Math.floor(n);save()};
+$('saveActivity').onclick=()=>{let mins=Number($('activityMinutes').value),met=Number($('activityType').value);if(!mins||mins<1||mins>600){alert('Enter activity duration in minutes.');return}let kcal=Math.round(met*3.5*60/200*mins);day().calories+=kcal;day().activities.unshift({name:$('activityType').selectedOptions[0].text,mins,kcal});$('activityMinutes').value='';save()};
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>{day().water+=Number(b.dataset.water);save()});
+$('resetWater').onclick=()=>{day().water=0;save()};
+$('saveSleep').onclick=()=>{let n=Number($('sleepInput').value);if(!Number.isFinite(n)||n<0||n>24){alert('Enter hours between 0 and 24.');return}db.sleep={date:today(),hours:n};save()};
+function render(){renderList('taskList','tasks');renderList('habitList','habits');let d=day();$('heartStat').textContent=(d.hearts[0]?.value??'—')+' bpm';$('stepStat').textContent=d.steps.toLocaleString();$('calStat').textContent=d.calories+' kcal';$('waterStat').textContent=d.water+' ml';$('sleepStat').textContent=(db.sleep?.date===today()?db.sleep.hours:'—')+' h';$('heartHistory').textContent=d.hearts.length?'Latest reading: '+d.hearts[0].value+' bpm at '+d.hearts[0].date:'';$('activityHistory').textContent=d.activities.map(a=>`${a.name}: ${a.mins} min · about ${a.kcal} kcal`).join(' | ');$('waterMessage').textContent='Today: '+d.water+' ml';$('homeTasks').textContent=db.tasks.filter(t=>t.done).length+' / '+db.tasks.length;$('homeHabits').textContent=db.habits.filter(h=>h.done).length;$('homeWater').textContent=d.water+' ml';$('homeSteps').textContent=d.steps.toLocaleString()}
+render();showTimer();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LifeFlow 2.0 — tasks, habits, focus and simple health tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LifeFlow 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--text:#edf4ff;--muted:#9aabc2;--accent:#6ee7d2;--blue:#7ca8ff;--line:#263850;--danger:#ff8b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 12px;max-width:980px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:-.7px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:10px 16px 44px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:2}
+.tabs button,.btn{border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);padding:10px 14px;font:inherit;white-space:nowrap}
+.tabs button.active,.btn.primary{background:var(--accent);color:#06221f;border-color:var(--accent);font-weight:700}
+.panel{background:linear-gradient(150deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 10px 30px #0002}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border-radius:16px}.stat strong{display:block;font-size:27px;margin-top:4px}
+input,select{width:100%;background:#0b1524;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{cursor:pointer}.btn.small{padding:7px 10px;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item span{overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}
+.hidden{display:none!important}.notice{background:#172d3a;border:1px solid #285b5a;padding:12px;border-radius:13px;color:#c9fff2;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>🌊 LifeFlow 2.0</h1><p>Your day, your habits, your wellbeing.</p></header>
+<main>
+<nav class="tabs" aria-label="App sections">
+<button class="active" data-tab="home">Home</button><button data-tab="tasks">Tasks</button><button data-tab="habits">Habits</button><button data-tab="focus">Focus</button><button data-tab="health">Health</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>Welcome back 👋</h2><p class="muted">A simple place to organize your day and keep an eye on your wellbeing.</p><div class="grid">
+<div class="stat"><span class="muted">Tasks completed</span><strong id="homeTasks">0</strong></div>
+<div class="stat"><span class="muted">Habits checked today</span><strong id="homeHabits">0</strong></div>
+<div class="stat"><span class="muted">Water today</span><strong id="homeWater">0 ml</strong></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="homeSteps">0</strong></div>
+</div></div>
+<div class="panel"><h2>Quick note</h2><p class="muted">Health numbers are personal estimates and logs, not medical measurements. LifeFlow does not diagnose or replace professional advice.</p></div>
+</section>
+<section id="tasks" class="page hidden"><div class="panel"><h2>My tasks</h2><div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="100"><button class="btn primary" id="addTask">Add</button></div><div id="taskList"></div></div></section>
+<section id="habits" class="page hidden"><div class="panel"><h2>Daily habits</h2><div class="row"><input id="habitInput" placeholder="Add a habit…" maxlength="70"><button class="btn primary" id="addHabit">Add</button></div><div id="habitList"></div></div></section>
+<section id="focus" class="page hidden"><div class="panel"><h2>Focus timer</h2><p class="muted">Choose a focus session and work at your own pace.</p><div class="stat"><strong id="timerDisplay">25:00</strong><span class="muted">minutes : seconds</span></div><div class="row" style="margin-top:12px"><button class="btn primary" id="startTimer">Start</button><button class="btn" id="pauseTimer">Pause</button><button class="btn" id="resetTimer">Reset</button></div></div></section>
+<section id="health" class="page hidden">
+<div class="panel"><h2>❤️ Health overview</h2><div class="grid">
+<div class="stat"><span class="muted">Heart rate log</span><strong id="heartStat">— bpm</strong><span class="hint">Latest entry</span></div>
+<div class="stat"><span class="muted">Steps today</span><strong id="stepStat">0</strong><span class="hint">Manually entered</span></div>
+<div class="stat"><span class="muted">Calories estimate</span><strong id="calStat">0 kcal</strong><span class="hint">From activity entries</span></div>
+<div class="stat"><span class="muted">Water today</span><strong id="waterStat">0 ml</strong><span class="hint">Logged water</span></div>
+<div class="stat"><span class="muted">Sleep last night</span><strong id="sleepStat">— h</strong><span class="hint">Hours entered</span></div>
+</div></div>
+<div class="panel"><h2>❤️ Heart rate</h2><p class="muted">Enter a reading from a real heart-rate monitor or smartwatch. Your phone alone cannot reliably measure your pulse in this app.</p><label for="heartInput">Heart rate (BPM)</label><input id="heartInput" type="number" min="30" max="220" inputmode="numeric" placeholder="e.g. 78"><button class="btn primary" id="saveHeart">Save reading</button><p class="hint" id="heartHistory"></p></div>
+<div class="panel"><h2>👟 Steps</h2><p class="muted">Enter the step count shown by your phone's health/fitness app.</p><label for="stepsInput">Steps today</label><input id="stepsInput" type="number" min="0" max="100000" inputmode="numeric" placeholder="e.g. 4500"><button class="btn primary" id="saveSteps">Save steps</button></div>
+<div class="panel"><h2>🔥 Activity & calories</h2><p class="muted">This is a rough estimate based on the activity and duration you enter. Actual energy use varies by person.</p><label for="activityType">Activity</label><select id="activityType"><option value="3">Easy walking</option><option value="4">Brisk walking</option><option value="6">Cycling</option><option value="7">Jogging</option><option value="5">Dancing</option><option value="4">General exercise</option></select><label for="activityMinutes">Duration (minutes)</label><input id="activityMinutes" type="number" min="1" max="600" inputmode="numeric" placeholder="e.g. 30"><button class="btn primary" id="saveActivity">Add activity</button><div id="activityHistory" class="hint"></div></div>
+<div class="panel"><h2>💧 Water</h2><p class="muted">Log water you drink.</p><div class="row"><button class="btn" data-water="150">+150 ml</button><button class="btn" data-water="250">+250 ml</button><button class="btn" data-w
